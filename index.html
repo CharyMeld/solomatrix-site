@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solomatrix Mines</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Inter:wght@400;500;600;700&family=Pacifico&display=swap">
+<style>
+  /* Layout concept: interactive premium JUMIFA homepage — hero carousel, reveals, stats; purple identity, orange CTAs, blue yoghurt. */
+  :root{
+    --p9:#54266F; --p:#71368C; --p7:#6a2f8e; --or:#F59E0B; --or6:#e07d12; --bl:#2877B9; --bl6:#2069a8;
+    --ink:#24212A; --mut:#6b6572; --grey:#F5F5F7; --lilac:#f4eefb; --line:#e7e4ec; --white:#fff;
+    --disp:"Poppins",ui-sans-serif,system-ui,sans-serif; --body:"Inter",ui-sans-serif,system-ui,sans-serif; --script:"Pacifico",cursive;
+    --maxw:1180px; color-scheme:light;
+    --sh:0 10px 30px rgba(36,33,42,.09); --sh-lg:0 22px 50px rgba(84,38,111,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:var(--disp);font-weight:700;line-height:1.12;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.65rem 1.3rem;border-radius:999px;font-family:var(--disp);font-weight:600;font-size:.92rem;cursor:pointer;border:2px solid transparent;transition:transform .12s,box-shadow .15s,background .15s}
+  .btn svg{width:17px;height:17px;transition:transform .15s}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn:active{transform:translateY(1px)}
+  .btn-or{background:var(--or);color:#3a2300;box-shadow:0 8px 20px rgba(245,158,11,.3)}
+  .btn-or:hover{background:var(--or6);transform:translateY(-2px)}
+  .btn-p{background:var(--p);color:#fff}
+  .btn-p:hover{background:var(--p9);transform:translateY(-2px)}
+  .btn-wht{background:#fff;color:var(--p9)}
+  .btn-wht:hover{transform:translateY(-2px)}
+
+  /* scroll progress */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--or),var(--bl));z-index:90;transition:width .1s linear}
+
+  /* reveal (JS only, so no-JS stays visible; hero never reveals) */
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  .js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
+
+  /* utility bar */
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--p9);z-index:70}
+  .topbar{background:linear-gradient(90deg,var(--p9),var(--p7));color:#fff}
+  .topbar .wrap{display:flex;align-items:center;gap:1.2rem;min-height:40px;flex-wrap:wrap;padding-block:.3rem}
+  .topbar a,.topbar span{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:rgba(255,255,255,.9)}
+  .topbar a:hover{color:#fff}
+  .topbar svg{width:14px;height:14px;opacity:.9}
+  .topbar .soc{margin-left:auto;display:flex;gap:.45rem}
+  .topbar .soc a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);justify-content:center;transition:background .15s,transform .15s}
+  .topbar .soc a:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
+  .topbar .soc svg{width:14px;height:14px}
+
+  /* header */
+  header{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .2s}
+  header.scrolled{box-shadow:0 6px 22px rgba(36,33,42,.1)}
+  .nav{display:flex;align-items:center;gap:1rem;height:70px;transition:height .2s}
+  header.scrolled .nav{height:58px}
+  .brand{display:flex;flex-direction:row;align-items:center;gap:.6rem;flex:0 0 auto}
+  .smlogo{width:52px;height:52px;border-radius:12px;object-fit:contain;background:#f6eee1;border:1px solid var(--line);flex:0 0 auto;padding:3px}
+  .flogo{width:64px;height:64px;border-radius:14px;object-fit:contain;background:#f6eee1;padding:5px;display:block}
+  .wm{display:flex;flex-direction:column;line-height:1;position:relative;padding-top:6px}
+  .wm .arc{position:absolute;top:-2px;left:2px;width:92px;height:14px}
+  .brand .nm{font-family:var(--disp);font-weight:800;font-size:1.5rem;color:var(--p9);letter-spacing:-.02em}
+  .brand .sub{font-family:var(--disp);font-weight:600;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:1px}
+  .menu{display:flex;align-items:center;gap:.15rem;margin-left:auto}
+  .menu a{display:inline-flex;align-items:center;gap:.25rem;padding:.55rem .7rem;border-radius:9px;font-family:var(--disp);font-weight:500;font-size:.9rem;color:var(--ink);position:relative}
+  .menu a::after{content:"";position:absolute;left:.7rem;right:.7rem;bottom:.3rem;height:2px;background:var(--or);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+  .menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+  .menu a:hover,.menu a.on{color:var(--p)}
+  .menu a .cv{width:9px;height:9px;opacity:.6}
+  .nav .btn{margin-left:.5rem;flex:0 0 auto}
+  .burger{display:none;margin-left:auto;width:46px;height:46px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;align-items:center;justify-content:center}
+  .burger span,.burger span::before,.burger span::after{content:"";position:absolute;width:20px;height:2px;background:var(--p9);border-radius:2px;transition:transform .2s,opacity .2s}
+  .burger span{position:relative;display:block}.burger span::before{top:-6px}.burger span::after{top:6px}
+  .burger[aria-expanded="true"] span{background:transparent}
+  .burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+  /* hero carousel */
+  .hero{position:relative;background:radial-gradient(120% 120% at 80% 0%, #f6ecff 0%, #efe4fb 40%, #fbf3e8 100%);overflow:hidden}
+  .hview{overflow:hidden}
+  .htrack{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+  .slide{min-width:100%}
+  .slide .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:1.5rem;align-items:center;padding-block:clamp(2rem,5vw,3.4rem) clamp(3rem,6vw,4.4rem)}
+  .slide h1{font-size:clamp(2.1rem,5.4vw,3.5rem);font-weight:800;color:var(--p9);line-height:1.04}
+  .slide h1 .jx{color:var(--or);font-style:italic;display:block;margin-top:.1rem}
+  .slide .lead{color:#51495b;font-size:1.04rem;margin-top:1rem;max-width:40ch}
+  .slide .cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+  .htrack .slide .txt{opacity:0;transform:translateY(14px);transition:opacity .5s .15s,transform .5s .15s}
+  .htrack .slide.show .txt{opacity:1;transform:none}
+  .hero .quality{position:absolute;top:1.2rem;right:1.4rem;font-family:var(--script);color:var(--p);font-size:1.1rem;transform:rotate(-8deg);text-align:center;line-height:1.1;opacity:.92;z-index:4}
+  .hero .quality span{color:var(--or)}
+  .hero-art{position:relative;display:grid;place-items:center;min-height:250px}
+  .stage{position:relative;width:100%;max-width:440px;aspect-ratio:1.25/1;display:grid;place-items:center}
+  .stage .breadlogo{width:52%;position:relative;z-index:3;background:#fff;border-radius:20px;padding:12px;box-shadow:0 18px 34px rgba(84,38,111,.24)}
+  .bottle{position:absolute;z-index:2;filter:drop-shadow(0 12px 18px rgba(36,33,42,.18));animation:floaty 4.5s ease-in-out infinite}
+  .b1{width:17%;left:50%;bottom:6%;animation-delay:.2s}.b2{width:16%;left:68%;bottom:10%;animation-delay:.8s}.b3{width:15%;left:33%;bottom:9%;animation-delay:1.3s}
+  .cupy{position:absolute;width:20%;right:4%;bottom:4%;z-index:2;filter:drop-shadow(0 12px 18px rgba(36,33,42,.18));animation:floaty 5s ease-in-out infinite .5s}
+  .stage.s1{display:flex;align-items:flex-end;justify-content:center;gap:5%;padding-bottom:4%}
+  .stage.s1 .breadlogo{position:relative;width:44%}
+  .s1 .row{display:flex;align-items:flex-end;gap:6%;width:48%}
+  .s1 .row svg{filter:drop-shadow(0 12px 18px rgba(36,33,42,.18))}
+  .s1 .row .bt{width:26%;animation:floaty 4.6s ease-in-out infinite}
+  .s1 .row .bt:nth-child(2){animation-delay:.7s}
+  .s1 .row .cp{width:40%;animation:floaty 5s ease-in-out infinite .4s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .loafbig{width:62%;color:#e7b06a;filter:drop-shadow(0 16px 24px rgba(140,75,22,.3))}
+  .lineup3{display:flex;align-items:flex-end;gap:5%;width:76%}
+  .lineup3 svg{filter:drop-shadow(0 12px 16px rgba(36,33,42,.2))}
+  .hnav{position:absolute;top:42%;z-index:5;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.85);color:var(--p9);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh);transition:background .15s,transform .15s}
+  .hnav:hover{background:#fff;transform:scale(1.08)}
+  .hnav svg{width:20px;height:20px}
+  .hnav.prev{left:10px}.hnav.prev svg{transform:scaleX(-1)}.hnav.next{right:10px}
+  .dots{position:absolute;bottom:4.4rem;left:0;right:0;display:flex;justify-content:center;gap:.5rem;z-index:5}
+  .dots button{width:10px;height:10px;border-radius:50%;border:none;background:rgba(84,38,111,.28);cursor:pointer;padding:0;transition:width .2s,background .2s}
+  .dots button.on{width:26px;border-radius:6px;background:var(--or)}
+  .wave{display:block;width:100%;height:auto;margin-top:-1px;position:relative;z-index:1}
+
+  /* stats */
+  .stats{background:var(--p9);color:#fff}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-block:1.6rem}
+  .stat{text-align:center}
+  .stat .n{font-family:var(--disp);font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);color:#ffcf6e;line-height:1}
+  .stat .l{font-size:.8rem;color:rgba(255,255,255,.82);margin-top:.3rem}
+
+  /* section heads */
+  section{padding-block:clamp(2.6rem,6vw,4.4rem)}
+  .chead{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:2rem}
+  .chead h2{font-size:clamp(1.5rem,3.6vw,2.2rem);color:var(--p9);text-align:center}
+  .chead::before,.chead::after{content:"";height:3px;width:min(70px,8vw);border-radius:2px}
+  .chead::before{background:linear-gradient(90deg,transparent,var(--or))}
+  .chead::after{background:linear-gradient(90deg,var(--or),transparent)}
+
+  /* big brand cards */
+  .bigrow{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .big{border-radius:22px;padding:1.6rem;color:#fff;position:relative;overflow:hidden;box-shadow:var(--sh-lg);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+  .big:hover{transform:translateY(-5px);box-shadow:0 28px 60px rgba(84,38,111,.28)}
+  .big.bread{background:linear-gradient(135deg,#7a3a9e,#4a2068)}
+  .big.yog{background:linear-gradient(135deg,#3b8fd4,#205d99)}
+  .big h3{font-family:var(--disp);font-weight:800;font-size:1.7rem;line-height:1}
+  .big .slug{font-style:italic;font-weight:600;font-family:var(--disp);opacity:.95;margin-top:.2rem}
+  .big ul{list-style:none;margin:.9rem 0 1.1rem;padding:0;display:grid;gap:.45rem}
+  .big li{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.95rem}
+  .big li svg{width:18px;height:18px;flex:0 0 auto;color:#ffd77a}
+  .big .viz{position:absolute;right:-6%;bottom:0;width:48%;display:grid;place-items:end center;pointer-events:none;opacity:.98;transition:transform .25s}
+  .big:hover .viz{transform:translateY(-6px) scale(1.04)}
+  .big .btn{align-self:flex-start;margin-top:auto}
+  .big .lineup{display:flex;align-items:flex-end;gap:2%;width:100%}
+  .big .lineup svg{filter:drop-shadow(0 10px 14px rgba(0,0,0,.22))}
+
+  /* about + why choose */
+  .aboutgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center}
+  .about h2{color:var(--p9);font-size:clamp(1.5rem,3.4vw,2.1rem)}
+  .about p{color:var(--mut);margin-top:.8rem}
+  .why{background:var(--lilac);border-radius:20px;padding:1.6rem}
+  .why h3{color:var(--p9);font-size:1.3rem;margin-bottom:1.1rem}
+  .whygrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .wc{text-align:center;padding:.6rem;border-radius:14px;transition:background .18s,transform .18s}
+  .wc:hover{background:#fff;transform:translateY(-3px);box-shadow:var(--sh)}
+  .wc .ic{width:54px;height:54px;border-radius:50%;margin:0 auto .5rem;display:grid;place-items:center;background:#fff;color:var(--p);box-shadow:var(--sh);transition:transform .2s}
+  .wc:hover .ic{transform:scale(1.08) rotate(-4deg)}
+  .wc .ic svg{width:26px;height:26px}
+  .wc b{display:block;font-family:var(--disp);font-size:.92rem;color:var(--ink)}
+  .wc span{font-size:.76rem;color:var(--mut)}
+
+  /* where to buy */
+  .wbuy{background:var(--grey)}
+  .wrow{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .loc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.2rem;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;transition:transform .18s,box-shadow .18s}
+  .loc:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+  .loc .pin{width:48px;height:48px;border-radius:50%;background:var(--lilac);color:var(--p);display:grid;place-items:center;flex:0 0 auto}
+  .loc .pin svg{width:24px;height:24px}
+  .loc h4{color:var(--p9);font-size:1.15rem}
+  .loc p{color:var(--mut);font-size:.86rem;margin-top:.15rem}
+  .loc .thumb{width:112px;height:76px;border-radius:12px;background:linear-gradient(135deg,#e9e1f3,#e3ecf6);display:grid;place-items:center;color:var(--p);flex:0 0 auto}
+  .loc .thumb svg{width:40%;opacity:.55}
+  .loc .act{grid-column:1/-1;margin-top:.2rem}
+
+  /* distributor */
+  .dist{background:linear-gradient(120deg,var(--p9),var(--p7) 55%,var(--or));border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;color:#fff;box-shadow:var(--sh-lg)}
+  .dist .txt{padding:1.8rem}
+  .dist h2{font-size:clamp(1.5rem,3.2vw,2rem);color:#fff}
+  .dist h2 .t{font-family:var(--disp);font-style:italic;font-weight:600;font-size:1rem;display:block;color:rgba(255,255,255,.9);margin-top:.3rem}
+  .dist .scene{align-self:stretch;min-height:150px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));display:grid;place-items:center;color:rgba(255,255,255,.75)}
+  .dist .scene svg{width:40%}
+
+  /* get in touch */
+  .touch{background:var(--lilac)}
+  .touch .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem}
+  .touch h3{color:var(--p9);font-size:1.25rem;margin-right:.6rem}
+  .touch .ti{display:inline-flex;align-items:center;gap:.5rem;color:var(--ink);font-weight:500;font-size:.92rem}
+  .touch .ti svg{width:30px;height:30px;padding:7px;border-radius:50%;background:#fff;color:var(--p);box-shadow:var(--sh)}
+  .touch .btn{margin-left:auto}
+
+  /* footer */
+  footer{background:linear-gradient(160deg,var(--p9),#431c5c);color:#d9cfe6;position:relative}
+  footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--or),var(--bl))}
+  footer .wrap{padding-block:2.8rem 1.4rem}
+  .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.8rem}
+  .fbrand .nm{font-family:var(--disp);font-weight:800;font-size:1.5rem;color:#fff}
+  .fbrand .sub{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:#bdaccf;margin-top:2px}
+  .fbrand .tag{font-family:var(--script);color:var(--or);font-size:1.05rem;margin-top:.7rem}
+  footer h5{font-family:var(--disp);font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin:0 0 .9rem}
+  footer .col a{display:flex;align-items:center;gap:.45rem;color:#d4c7e2;font-size:.9rem;padding:.22rem 0;transition:color .15s,transform .15s}
+  footer .col a:hover{color:#fff;transform:translateX(3px)}
+  footer .col a svg{width:14px;height:14px;opacity:.8}
+  .fsoc{display:flex;gap:.5rem}
+  .fsoc a{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background .15s,transform .15s}
+  .fsoc a:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
+  .fsoc a svg{width:16px;height:16px;color:#fff}
+  .fbar{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;justify-content:space-between;align-items:center;color:#b9a9cc;font-size:.8rem}
+  .fbar .links a:hover{color:#fff}
+  .totop{position:fixed;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:var(--or);color:#3a2300;border:none;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(245,158,11,.4);z-index:40;opacity:0;transform:scale(.7) translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+  .totop.show{opacity:1;transform:none;pointer-events:auto}
+  .totop svg{width:20px;height:20px}
+
+  @media (max-width:900px){
+    .slide .wrap,.aboutgrid,.bigrow,.wrow,.dist,.fgrid{grid-template-columns:1fr}
+    .menu,.nav .btn{display:none}
+    .burger{display:flex}
+    .menu.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:.6rem max(18px,env(safe-area-inset-left,0px)) 1rem;gap:.15rem;box-shadow:0 18px 30px rgba(36,33,42,.1)}
+    .menu.open a{padding:.8rem .6rem;border-radius:10px}
+    .menu.open a::after{display:none}
+    .hero-art{order:-1;min-height:200px}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .dist .scene{min-height:130px}
+    .fgrid{grid-template-columns:1fr 1fr}
+    .touch .btn{margin-left:0}
+    .hnav{display:none}
+    .dots{bottom:3.4rem}
+  }
+  @media (max-width:560px){
+    .whygrid,.fgrid{grid-template-columns:1fr 1fr}
+    .loc{grid-template-columns:auto 1fr}.loc .thumb{display:none}
+    .topbar .wrap{gap:.8rem}.topbar .mailitem{display:none}
+    .hero .quality{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .reveal{opacity:1!important;transform:none!important}}
+  :focus-visible{outline:2px solid var(--or);outline-offset:2px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="loaf" viewBox="0 0 100 70"><path d="M10 52c-3-20 14-32 40-32s43 12 40 32c-1 6-6 8-12 8H22c-6 0-11-2-12-8z" fill="currentColor"/><path d="M34 30c3 10 3 18 0 26M50 28c3 11 3 19 0 28M66 30c3 10 3 18 0 26" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="bottle" viewBox="0 0 40 96"><rect x="14" y="2" width="12" height="9" rx="2" fill="#2877B9"/><path d="M14 11h12c0 6 6 7 6 15v58c0 6-4 10-10 10h-10c-6 0-10-4-10-10V26c0-8 6-9 6-15z" fill="currentColor"/><rect x="8" y="40" width="24" height="30" rx="4" fill="#fff" opacity=".92"/><text x="20" y="52" font-family="Poppins,sans-serif" font-size="7" font-weight="700" fill="#2877B9" text-anchor="middle">JUMIFA</text><text x="20" y="62" font-family="Poppins,sans-serif" font-size="5" fill="#6b6572" text-anchor="middle">Yoghurt</text></symbol>
+  <symbol id="cup" viewBox="0 0 100 86"><path d="M24 30h52l-6 46c-.5 4-4 6-8 6H38c-4 0-7.5-2-8-6z" fill="currentColor"/><rect x="20" y="20" width="60" height="12" rx="4" fill="#2877B9"/><rect x="30" y="44" width="40" height="22" rx="4" fill="#fff" opacity=".92"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,.18)"/><path d="M7 12.5l3.2 3.5L17 8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 2c4 0 7 3 7 7 0 5-7 13-7 13S5 14 5 9c0-4 3-7 7-7z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 014 5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M21 3L3 10.5l6.5 2.5L12 20l3-6 6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="medal" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10l1.4 1.4L15 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9 15l-2 6 5-3 5 3-2-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C4 11 11 4 20 5c1 9-6 16-15 15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 17C12 13 15 10 19 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.5l1.1-6L3.4 9.3l6-.8z" fill="currentColor"/></symbol>
+  <symbol id="hands" viewBox="0 0 24 24"><path d="M3 12l4-4 4 3 3-3 7 5-3 3-3-2-2 2-3-2-2 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="bldg" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h3M13 8h3M8 12h3M13 12h3M8 16h3M13 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h2V5h-2c-2.2 0-3.5 1.4-3.5 3.6V10H8v3h2.5v7h3v-7H16l.5-3h-3V8.6c0-.4.3-.6.5-.6z" fill="currentColor"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.6-1.2A9 9 0 1012 3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.6 8.2c.3-.1.6 0 .8.4l.7 1.3c.1.3.1.5-.1.8-.3.4-.4.5-.2.9.5.9 1.4 1.6 2.3 1.9.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.7-.1l1.4.7c.3.2.4.4.3.7-.2.9-1.1 1.4-2 1.3-2.8-.3-5.3-2.8-5.6-5.6-.1-.8.3-1.5 1.1-1.7z" fill="currentColor"/></symbol>
+  <symbol id="yt" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5" fill="currentColor"/><path d="M11 9.5l4 2.5-4 2.5z" fill="#fff"/></symbol>
+</defs></svg>
+
+<div class="progress" id="progress"></div>
+
+<div class="topbar"><div class="wrap">
+  <a href="tel:08186913108"><svg><use href="#phone"/></svg> 0818 691 3108</a>
+  <a class="mailitem" href="#contact"><svg><use href="#mail"/></svg> info@solomatrixbakery.com</a>
+  <span><svg><use href="#pin"/></svg> Abuja &amp; Makurdi</span>
+  <span class="soc"><a href="#" aria-label="Facebook"><svg><use href="#fb"/></svg></a><a href="#" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a><a href="#" aria-label="YouTube"><svg><use href="#yt"/></svg></a></span>
+</div></div>
+
+<header id="hdr"><div class="wrap"><nav class="nav">
+  <a class="brand" href="index.html" aria-label="Solomatrix Mines Nigeria Limited">
+    <img class="smlogo" src="logo-sm.jpg" alt="Solomatrix Mines Nigeria Limited logo">
+  </a>
+  <div class="menu" id="menu">
+    <a href="index.html" class="on">Home</a>
+    <a href="about.html">About Us <svg class="cv"><use href="#cv"/></svg></a>
+    <a href="products.html">Our Brands <svg class="cv"><use href="#cv"/></svg></a>
+    <a href="#where">Where to Buy <svg class="cv"><use href="#cv"/></svg></a>
+    <a href="#distributor">Become a Distributor</a>
+    <a href="contact.html">Contact Us</a>
+    <a class="loginlink" href="https://ledger.teamoranch.com/">Staff Login</a>
+  </div>
+  <a class="btn btn-or" href="contact.html"><svg><use href="#plane"/></svg> Enquire Now</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+</nav></div></header>
+
+<main id="home">
+  <!-- HERO CAROUSEL -->
+  <section class="hero" style="padding:0">
+    <div class="quality">Quality<br>for Everyday<br><span>Living</span></div>
+    <div class="hview"><div class="htrack" id="htrack">
+      <div class="slide"><div class="wrap">
+        <div class="txt">
+          <h1>Good Food.<br>Great Moments.<span class="jx">The JUMIFA Experience.</span></h1>
+          <p class="lead">Discover JUMIFA Bread and JUMIFA Yoghurt, two product ranges from Solomatrix Mines Nigeria Limited.</p>
+          <div class="cta"><a class="btn btn-p" href="products.html">Explore Our Products <svg><use href="#arrow"/></svg></a><a class="btn btn-or" href="#distributor">Become a Distributor <svg><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="hero-art"><div class="stage s1">
+          <img class="breadlogo" src="jumifa-bread.jpg" alt="JUMIFA Bread logo">
+          <div class="row">
+            <svg class="bt" viewBox="0 0 40 96" style="color:#dfeaf7"><use href="#bottle"/></svg>
+            <svg class="bt" viewBox="0 0 40 96" style="color:#f7d9e6"><use href="#bottle"/></svg>
+            <svg class="cp" viewBox="0 0 100 86" style="color:#6a46b0"><use href="#cup"/></svg>
+          </div>
+        </div></div>
+      </div></div>
+      <div class="slide"><div class="wrap">
+        <div class="txt">
+          <h1>Freshly Baked.<span class="jx">Every Single Day.</span></h1>
+          <p class="lead">JUMIFA Bread &mdash; Midi, Golden Loaf, Burger, Family Loaf and Bigga Boy, baked fresh for homes and businesses.</p>
+          <div class="cta"><a class="btn btn-p" href="products.html#bread">View Bread Range <svg><use href="#arrow"/></svg></a><a class="btn btn-or" href="contact.html">Order Now <svg><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="hero-art"><div class="stage">
+          <svg class="loafbig" viewBox="0 0 100 70"><use href="#loaf"/></svg>
+          <img class="breadlogo" src="jumifa-bread.jpg" alt="" style="position:absolute;width:34%;right:2%;top:6%">
+        </div></div>
+      </div></div>
+      <div class="slide"><div class="wrap">
+        <div class="txt">
+          <h1>Wholesome Yoghurt.<span class="jx">In Every Flavour.</span></h1>
+          <p class="lead">JUMIFA Yoghurt &mdash; Regular, Furaghurt, Greek, Coconut and fruit flavours in 330ml, 500ml and 1&nbsp;litre.</p>
+          <div class="cta"><a class="btn btn-p" href="products.html#yoghurt">View Yoghurt Range <svg><use href="#arrow"/></svg></a><a class="btn btn-or" href="contact.html">Order Now <svg><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="hero-art"><div class="stage"><div class="lineup3">
+          <svg viewBox="0 0 40 96" style="width:22%;color:#eaf2fa"><use href="#bottle"/></svg>
+          <svg viewBox="0 0 40 96" style="width:22%;color:#f7d9e6"><use href="#bottle"/></svg>
+          <svg viewBox="0 0 40 96" style="width:22%;color:#fbe9bf"><use href="#bottle"/></svg>
+          <svg viewBox="0 0 40 96" style="width:22%;color:#e4dcf4"><use href="#bottle"/></svg>
+        </div></div></div>
+      </div></div>
+    </div></div>
+    <button class="hnav prev" id="hprev" aria-label="Previous slide"><svg><use href="#cr"/></svg></button>
+    <button class="hnav next" id="hnext" aria-label="Next slide"><svg><use href="#cr"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40 C 240 90 480 0 720 30 C 960 60 1200 90 1440 40 L1440 80 L0 80 Z" fill="#fff"/></svg>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" style="padding:0"><div class="wrap">
+    <div class="stat"><div class="n" data-count="2">0</div><div class="l">Branches &mdash; Abuja &amp; Makurdi</div></div>
+    <div class="stat"><div class="n" data-count="2">0</div><div class="l">Product Lines</div></div>
+    <div class="stat"><div class="n" data-count="13">0</div><div class="l">Products &amp; Ranges</div></div>
+    <div class="stat"><div class="n" data-count="100" data-suffix="%">0</div><div class="l">Made Daily</div></div>
+  </div></section>
+
+  <!-- PRODUCTS -->
+  <section id="products"><div class="wrap">
+    <div class="chead reveal"><h2>Explore Our Products</h2></div>
+    <div class="bigrow">
+      <div class="big bread reveal">
+        <h3>JUMIFA Bread</h3><div class="slug">Freshness in Every Slice</div>
+        <ul><li><svg><use href="#check"/></svg> Midi</li><li><svg><use href="#check"/></svg> Golden Loaf</li><li><svg><use href="#check"/></svg> Burger</li><li><svg><use href="#check"/></svg> Family Loaf</li><li><svg><use href="#check"/></svg> Bigga Boy</li></ul>
+        <a class="btn btn-wht" href="products.html#bread">View Bread Range <svg><use href="#arrow"/></svg></a>
+        <div class="viz"><svg viewBox="0 0 100 70" style="color:#f0c38a"><use href="#loaf"/></svg></div>
+      </div>
+      <div class="big yog reveal d1">
+        <h3>JUMIFA Yoghurt</h3><div class="slug">Healthy Goodness in Every Bottle</div>
+        <ul><li><svg><use href="#check"/></svg> Regular</li><li><svg><use href="#check"/></svg> Furaghurt</li><li><svg><use href="#check"/></svg> Banana Flavoured</li><li><svg><use href="#check"/></svg> Strawberry Flavoured</li><li><svg><use href="#check"/></svg> Greek, Coconut, Fruit &amp; Parfait</li></ul>
+        <a class="btn btn-wht" href="products.html#yoghurt">View Yoghurt Range <svg><use href="#arrow"/></svg></a>
+        <div class="viz" style="width:56%"><div class="lineup">
+          <svg viewBox="0 0 40 96" style="width:24%;color:#eaf2fa"><use href="#bottle"/></svg><svg viewBox="0 0 40 96" style="width:24%;color:#f7d9e6"><use href="#bottle"/></svg><svg viewBox="0 0 40 96" style="width:24%;color:#fbe9bf"><use href="#bottle"/></svg><svg viewBox="0 0 40 96" style="width:24%;color:#e4dcf4"><use href="#bottle"/></svg>
+        </div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- ABOUT + WHY -->
+  <section id="about" style="padding-top:0"><div class="wrap aboutgrid">
+    <div class="about reveal">
+      <h2>About Solomatrix</h2>
+      <p>Solomatrix Mines Nigeria Limited is a food manufacturing company, committed to delivering high-quality bread and yoghurt products to homes and businesses across Nigeria under the JUMIFA brand.</p>
+      <div style="margin-top:1.2rem"><a class="btn btn-p" href="about.html">Learn More About Us <svg><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="why reveal d1">
+      <h3>Why Choose Solomatrix?</h3>
+      <div class="whygrid">
+        <div class="wc"><div class="ic"><svg><use href="#medal"/></svg></div><b>Trusted Quality</b><span>You can rely on</span></div>
+        <div class="wc"><div class="ic"><svg><use href="#leaf"/></svg></div><b>Nutritious &amp; Wholesome</b><span>Products</span></div>
+        <div class="wc"><div class="ic"><svg><use href="#star"/></svg></div><b>A Growing Brand</b><span>In Nigeria</span></div>
+        <div class="wc"><div class="ic"><svg><use href="#hands"/></svg></div><b>Supporting</b><span>Local business</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- WHERE TO BUY -->
+  <section id="where" class="wbuy"><div class="wrap">
+    <div class="chead reveal"><h2>Where to Buy</h2></div>
+    <div class="wrow">
+      <div class="loc reveal"><span class="pin"><svg><use href="#pin"/></svg></span><div><h4>Makurdi</h4><p>Find JUMIFA products in Makurdi and Benue State.</p></div><span class="thumb"><svg><use href="#bldg"/></svg></span><a class="btn btn-p act" href="contact.html">View Makurdi Locations <svg><use href="#arrow"/></svg></a></div>
+      <div class="loc reveal d1"><span class="pin"><svg><use href="#pin"/></svg></span><div><h4>Abuja</h4><p>Find JUMIFA products in Abuja and environs.</p></div><span class="thumb"><svg><use href="#bldg"/></svg></span><a class="btn btn-p act" href="contact.html">View Abuja Locations <svg><use href="#arrow"/></svg></a></div>
+    </div>
+  </div></section>
+
+  <!-- DISTRIBUTOR -->
+  <section id="distributor" style="padding-top:0"><div class="wrap">
+    <div class="dist reveal">
+      <div class="txt"><h2>Become a Distributor<span class="t">Partner with us to grow together.</span></h2><div style="margin-top:1.2rem"><a class="btn btn-or" href="contact.html">Apply Now <svg><use href="#arrow"/></svg></a></div></div>
+      <div class="scene"><svg><use href="#hands"/></svg></div>
+    </div>
+  </div></section>
+
+  <!-- GET IN TOUCH -->
+  <section class="touch" style="padding-block:1.6rem"><div class="wrap">
+    <h3>Get in Touch</h3>
+    <span class="ti"><svg><use href="#phone"/></svg> 0818 691 3108</span>
+    <span class="ti"><svg><use href="#mail"/></svg> info@solomatrixbakery.com</span>
+    <span class="ti"><svg><use href="#wa"/></svg> Chat on WhatsApp</span>
+    <a class="btn btn-p" href="contact.html">Contact Us <svg><use href="#arrow"/></svg></a>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div class="fbrand"><img class="flogo" src="logo-sm.jpg" alt="Solomatrix Mines logo"><div class="tag">Quality for Everyday Living.</div></div>
+    <div class="col"><h5>Quick Links</h5><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Our Brands</a></div>
+    <div class="col"><h5>More Links</h5><a href="#where">Where to Buy</a><a href="#distributor">Become a Distributor</a><a href="contact.html">Contact Us</a><a href="https://ledger.teamoranch.com/" class="floginlink">Staff Login</a></div>
+    <div class="col"><h5>Our Locations</h5><a href="contact.html"><svg><use href="#pin"/></svg> Abuja</a><a href="contact.html"><svg><use href="#pin"/></svg> Makurdi</a>
+      <h5 style="margin-top:1.1rem">Follow Us</h5><div class="fsoc"><a href="#" aria-label="Facebook"><svg><use href="#fb"/></svg></a><a href="#" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a><a href="#" aria-label="YouTube"><svg><use href="#yt"/></svg></a></div></div>
+  </div>
+  <div class="fbar"><span>&copy; <span id="yr"></span> Solomatrix Mines Nigeria Limited. All rights reserved. RC&nbsp;1121509.</span><span class="links"><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Use</a> &nbsp;|&nbsp; <a href="#">Sitemap</a></span></div>
+</div></footer>
+<button class="totop" id="totop" aria-label="Back to top"><svg><use href="#up"/></svg></button>
+
+<script>
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // mobile menu
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
+  menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+  try{document.getElementById('yr').textContent=new Date().getFullYear();}catch(e){}
+
+  // scroll: progress, header, totop
+  var progress=document.getElementById('progress'), hdr=document.getElementById('hdr'), totop=document.getElementById('totop');
+  function onScroll(){
+    var h=document.documentElement, st=h.scrollTop||document.body.scrollTop, sh=h.scrollHeight-h.clientHeight;
+    progress.style.width=(sh>0?(st/sh*100):0)+'%';
+    hdr.classList.toggle('scrolled', st>8);
+    totop.classList.toggle('show', st>400);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+
+  // reveal on scroll
+  var revs=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.15});
+    revs.forEach(function(el){io.observe(el);});
+  } else { revs.forEach(function(el){el.classList.add('in');}); }
+
+  // count-up stats
+  var counted=false;
+  function runCounts(){
+    if(counted) return; counted=true;
+    document.querySelectorAll('.stat .n').forEach(function(el){
+      var target=+el.getAttribute('data-count'), suf=el.getAttribute('data-suffix')||'', dur=1200, t0=null;
+      if(reduce){el.textContent=target+suf;return;}
+      function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); el.textContent=Math.round(p*target)+suf; if(p<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+  var statsEl=document.querySelector('.stats');
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)runCounts();});},{threshold:.4}).observe(statsEl); }
+  else runCounts();
+
+  // hero carousel
+  (function(){
+    var track=document.getElementById('htrack'), slides=track.children, dotsBox=document.getElementById('dots');
+    var n=slides.length, i=0, timer=null;
+    for(var k=0;k<n;k++){ (function(k){ var b=document.createElement('button'); b.setAttribute('aria-label','Slide '+(k+1)); b.addEventListener('click',function(){go(k);rest();}); dotsBox.appendChild(b); })(k); }
+    var dots=dotsBox.children;
+    function render(){
+      track.style.transform='translateX('+(-i*100)+'%)';
+      for(var k=0;k<n;k++){ dots[k].classList.toggle('on',k===i); slides[k].classList.toggle('show',k===i); }
+    }
+    function go(x){ i=(x+n)%n; render(); }
+    function next(){ go(i+1); }
+    function rest(){ if(reduce)return; clearInterval(timer); timer=setInterval(next,5500); }
+    document.getElementById('hnext').addEventListener('click',function(){next();rest();});
+    document.getElementById('hprev').addEventListener('click',function(){go(i-1);rest();});
+    document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){next();rest();} else if(e.key==='ArrowLeft'){go(i-1);rest();} });
+    var hero=document.querySelector('.hero');
+    hero.addEventListener('mouseenter',function(){clearInterval(timer);});
+    hero.addEventListener('mouseleave',rest);
+    // swipe
+    var x0=null; hero.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    hero.addEventListener('touchend',function(e){ if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>45){ dx<0?next():go(i-1); rest(); } x0=null; },{passive:true});
+    render(); rest();
+  })();
+</script>
+
+</body></html>
